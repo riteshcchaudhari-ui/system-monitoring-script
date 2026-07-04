@@ -118,6 +118,14 @@ show_top_processes() {
 	log_message "Displayed top 5 memory-consuming processes"
 }
 
+# Add this function to the script
+check_system_uptime() {
+    print_header "SYSTEM UPTIME"
+    uptime
+    echo ""
+    log_message "System uptime checked"
+}
+
 # ======================================================
 # 4. MAIN EXECUTION
 # ======================================================
@@ -132,7 +140,8 @@ main() {
     check_disk_usage
     check_memory_usage
     show_top_processes
-    
+    check_system_uptime
+
     echo "======================================================"
     echo "        MONITORING COMPLETE"
     echo "======================================================"
