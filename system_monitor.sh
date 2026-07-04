@@ -6,7 +6,17 @@
 # Author: Your Name
 # Date:04JUL26 
 # ======================================================
-#
+
+# Add these color definitions at the top of the script
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+NC='\033[0m' # No Color
+
+# Then use them in echo statements:
+echo -e "${GREEN}✅ Disk usage is normal${NC}"
+echo -e "${RED}🔴 WARNING: Disk usage is HIGH!${NC}"
+
 # ======================================================
 # CONFIGURATION - Customize these thresholds
 # ======================================================
@@ -46,9 +56,9 @@ check_disk_usage(){
 	print_header "DISK USAGE CHECK"
 	
 	# Get disk usage percentage (remove % sign)
-	disk_usage=(df -h / | awk 'NR==2 print{$5}' | sed 's/%//')
+	disk_usage=$(df -h / | awk 'NR==2 {print $5}' | sed 's/%//')
 
-	echo "Current disk usage: $(disk_usage)%"
+	echo "Current disk usage: ${disk_usage}%"
 
 	if [ $disk_usage -gt $DISK_THRESHOLD ]
 	then
